@@ -1,0 +1,7 @@
+Bundle-Name: employeedashboard
+Bundle-SymbolicName: com.raj.employee.dashboard
+Bundle-Version: 1.0.0
+Export-Package: com.raj.employee.dashboard.constants
+Provide-Capability:\
+	liferay.language.resources;\
+		resource.bundle.base.name="content.Language"

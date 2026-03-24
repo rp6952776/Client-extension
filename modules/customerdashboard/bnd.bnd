@@ -1,0 +1,7 @@
+Bundle-Name: customerdashboard
+Bundle-SymbolicName: com.liferay.customer.dashboard
+Bundle-Version: 1.0.0
+Export-Package: com.liferay.customer.dashboard.constants
+Provide-Capability: \
+	liferay.language.resources;\
+		resource.bundle.base.name="content.Language"

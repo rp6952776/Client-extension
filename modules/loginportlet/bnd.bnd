@@ -1,0 +1,7 @@
+Bundle-Name: loginportlet
+Bundle-SymbolicName: loginportlet
+Bundle-Version: 1.0.0
+Export-Package: loginportlet.constants
+Provide-Capability:\
+	liferay.language.resources;\
+		resource.bundle.base.name="content.Language"

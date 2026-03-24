@@ -1,0 +1,10 @@
+{
+  "name": "ticketflow-theme-cx",
+  "version": "1.0.0",
+  "description": "TicketFlow Theme Client Extension for Liferay DXP — hides default chrome, shows React CX on all pages",
+  "scripts": {
+    "build": "node build.js",
+    "clean": "rm -rf build"
+  },
+  "devDependencies": {}
+}

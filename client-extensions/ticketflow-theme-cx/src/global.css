@@ -1,0 +1,260 @@
+/* =====================================================
+   TicketFlow Theme Client Extension — Global CSS
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --tf-bg:         #0a0c10;
+  --tf-surface:    #10131a;
+  --tf-border:     rgba(255,255,255,0.07);
+  --tf-accent:     #5b6cf9;
+  --tf-accent-2:   #06d6a0;
+  --tf-text:       #e8eaf0;
+  --tf-text-muted: #7a7f96;
+  --tf-header-h:   56px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--tf-bg) !important;
+  color: var(--tf-text);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════════
+   HIDE LIFERAY CHROME
+   ═══════════════════════════════════════════ */
+#ControlMenu,
+.control-menu-container,
+.cadmin .control-menu-nav { display: none !important; }
+
+body.has-control-menu #wrapper,
+body.has-control-menu { padding-top: 0 !important; margin-top: 0 !important; }
+
+.site-header,
+header.navbar,
+.navbar-default,
+.navbar-expand-md,
+#banner,
+.portlet-header,
+.portlet-topper,
+.portlet-title,
+.dockbar,
+.dockbar-split .dockbar,
+nav.breadcrumb-container,
+.breadcrumb-bar,
+.breadcrumb,
+.nav-menu,
+.navbar-collapse,
+.site-navigation,
+#navigation,
+.portlet-header-bar,
+section.portlet > .portlet-header,
+.header-search-bar,
+.search-bar-portlet-bar,
+footer, #footer, .footer { display: none !important; }
+
+/* ── Wrapper — zero out ALL spacing ── */
+#wrapper,
+#main-content,
+.content-wrapper,
+#content,
+.portlet-layout,
+.portlet-layout-row,
+.portlet-column,
+.portlet-boundary,
+.portlet-content,
+.portlet-body,
+.portlet-column-content,
+[class*="col-"] {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* The ONE element that needs top offset = header height */
+#main-content,
+#content {
+  padding-top: var(--tf-header-h) !important;
+  background: var(--tf-bg) !important;
+}
+
+/* ═══════════════════════════════════════════
+   FIXED TOP BAR (transparent strip)
+   ═══════════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--tf-header-h);
+  background: rgba(10, 12, 16, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--tf-border);
+  z-index: 9000;
+}
+
+/* ═══════════════════════════════════════════
+   LOGO BUTTON (top-right) — clickable, with dropdown
+   ═══════════════════════════════════════════ */
+#tf-logo-btn {
+  position: fixed;
+  top: 0;
+  right: 20px;
+  height: var(--tf-header-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 9002;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0 8px;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+#tf-logo-btn:hover { background: rgba(255,255,255,0.06); }
+
+#tf-logo-btn .tf-icon {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--tf-accent), var(--tf-accent-2));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #fff;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+#tf-logo-btn .tf-wordmark {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--tf-text);
+}
+#tf-logo-btn .tf-wordmark span { color: var(--tf-accent); }
+
+#tf-logo-btn .tf-chevron {
+  width: 16px;
+  height: 16px;
+  opacity: 0.5;
+  transition: transform 0.2s, opacity 0.2s;
+  flex-shrink: 0;
+}
+#tf-logo-btn.open .tf-chevron { transform: rotate(180deg); opacity: 1; }
+
+/* ── Dropdown menu ── */
+#tf-user-dropdown {
+  position: fixed;
+  top: calc(var(--tf-header-h) + 6px);
+  right: 16px;
+  min-width: 200px;
+  background: #181c26;
+  border: 1px solid var(--tf-border);
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(91,108,249,0.1);
+  z-index: 9003;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+#tf-user-dropdown.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* User info header inside dropdown */
+#tf-user-dropdown .tf-dd-header {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--tf-border);
+}
+#tf-user-dropdown .tf-dd-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tf-text);
+  margin-bottom: 2px;
+}
+#tf-user-dropdown .tf-dd-email {
+  font-size: 11px;
+  color: var(--tf-text-muted);
+}
+
+/* Dropdown items */
+#tf-user-dropdown .tf-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  font-size: 13px;
+  color: var(--tf-text);
+  cursor: pointer;
+  transition: background 0.15s;
+  text-decoration: none;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+}
+#tf-user-dropdown .tf-dd-item:hover { background: rgba(255,255,255,0.05); }
+#tf-user-dropdown .tf-dd-item.danger { color: #f87171; }
+#tf-user-dropdown .tf-dd-item.danger:hover { background: rgba(248,113,113,0.08); }
+
+#tf-user-dropdown .tf-dd-item svg {
+  width: 15px; height: 15px;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+#tf-user-dropdown .tf-dd-divider {
+  height: 1px;
+  background: var(--tf-border);
+  margin: 4px 0;
+}
+
+/* ── React CX fills page ── */
+[id*="react-app"],
+[id*="my-react"],
+[class*="react-root"] {
+  min-height: calc(100vh - var(--tf-header-h));
+  width: 100%;
+  background: var(--tf-bg);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--tf-surface); }
+::-webkit-scrollbar-thumb { background: rgba(91,108,249,0.4); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--tf-accent); }
+
+/* ── Admin edit mode ── */
+body.has-edit-mode-menu #ControlMenu,
+body.controls-visible #ControlMenu { display: block !important; }
+body.has-edit-mode-menu::before { top: 56px; }
+body.has-edit-mode-menu #tf-logo-btn { top: 56px; }
+body.has-edit-mode-menu #tf-user-dropdown { top: calc(112px + 6px); }
+
+/* ── Fade in ── */
+@keyframes tf-fade-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+#main-content { animation: tf-fade-in 0.3s ease forwards; }

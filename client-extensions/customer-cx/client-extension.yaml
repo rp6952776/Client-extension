@@ -1,0 +1,12 @@
+assemble:
+  - fromTask: npmRunBuild
+    from: build/static
+    into: static
+
+customer-react-cx:
+  name: Customer Management React CX
+  type: customElement
+  htmlElementName: customer-management-app
+  urls:
+    - js/main.*.js
+  useESM: true

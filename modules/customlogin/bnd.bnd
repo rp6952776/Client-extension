@@ -1,0 +1,5 @@
+Bundle-Name: customlogin
+Bundle-SymbolicName: customlogin
+Bundle-Version: 1.0.0
+Fragment-Host: com.liferay.login.web;bundle-version="6.0.62"
+Portal-Bundle-Version: 2024.q4.0

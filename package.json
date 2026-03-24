@@ -1,0 +1,11 @@
+{
+    "private": true,
+    "workspaces": {
+        "packages": [
+            "client-extensions\\customer-cx",
+            "client-extensions\\employee-cx",
+            "client-extensions\\my-react-app",
+            "client-extensions\\ticketflow-theme-cx"
+        ]
+    }
+}

@@ -1,0 +1,14 @@
+assemble:
+    - from: build/static
+      into: static
+
+ticketflow-global-css:
+    name: TicketFlow Global CSS
+    type: globalCSS
+    url: global.css
+
+ticketflow-global-js:
+    name: TicketFlow Global JS
+    type: globalJS
+    url: global.js
+    scriptLocation: bottom

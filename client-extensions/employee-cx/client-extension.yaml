@@ -1,0 +1,12 @@
+assemble:
+    - fromTask: npmRunBuild
+      from: build/static
+      into: static
+
+employee-react-cx:
+    name: Employee Management React CX
+    type: customElement
+    htmlElementName: employee-management-app
+    urls:
+      - js/main.*.js
+    useESM: true

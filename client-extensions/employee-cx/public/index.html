@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Management CX</title>
+  <style>body{margin:0;background:#0a0c10;}</style>
+</head>
+<body>
+  <employee-management-app></employee-management-app>
+  <script>
+    // Mock Liferay object for local dev
+    window.Liferay = { authToken: 'dev-token', ThemeDisplay: { getUserName: ()=>'Dev User' } };
+  </script>
+</body>
+</html>

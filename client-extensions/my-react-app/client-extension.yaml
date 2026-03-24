@@ -1,0 +1,12 @@
+assemble:
+  - fromTask: npmRunBuild
+    from: build/static
+    into: static
+
+my-react-app:
+  type: customElement
+  name: My React App
+  htmlElementName: my-react-app
+  urls:
+    - js/main.*.js
+  useESM: false
